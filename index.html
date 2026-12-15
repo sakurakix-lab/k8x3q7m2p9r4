@@ -44,11 +44,11 @@ function start(remaining, message){
   }
   tick(); timer = setInterval(tick, 250);
 }
-var ACCEPT=['1612','1216','19921216','16121992','16/12','12/16','16-12','12-16','1992/12/16','16/12/1992'];
+var ACCEPT=['16121992'];
 document.getElementById('pw').addEventListener('input',function(){
   var v=this.value.trim();
   if(ACCEPT.indexOf(v)>=0){document.getElementById('pwbox').hidden=true;document.getElementById('open').hidden=false;}
-  else if(v.length>=4){document.getElementById('pwerr').textContent='Hint: a date that matters.';}
+  else if(v.length>=8){document.getElementById('pwerr').textContent='Hint: a date that matters.';}
 });
 document.getElementById('open').addEventListener('click', function(){
   document.getElementById('open').hidden = true;
