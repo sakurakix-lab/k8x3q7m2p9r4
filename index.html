@@ -19,7 +19,8 @@
 <body>
 <div class="card">
   <div id="msg">A message for you.<br><span style="font-size:1rem;opacity:.85">Once opened, it will self-destruct after 520 seconds and cannot be reopened.</span></div>
-  <button id="open" style="margin-top:28px;background:#f3eefc;color:#14101c;border:0;border-radius:999px;padding:14px 28px;font-size:1rem;font-family:inherit;cursor:pointer">I understand, open it</button>
+  <div id="pwbox" style="margin-top:24px"><input id="pw" type="password" inputmode="numeric" placeholder="Password" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:12px 20px;color:#f3eefc;font-size:1rem;text-align:center;outline:none;width:200px;box-sizing:border-box"><div id="pwerr" style="margin-top:10px;font-size:.9rem;opacity:.8"></div></div>
+  <button id="open" hidden style="margin-top:28px;background:#f3eefc;color:#14101c;border:0;border-radius:999px;padding:14px 28px;font-size:1rem;font-family:inherit;cursor:pointer">I understand, open it</button>
   <div id="count" hidden>This message will self-destruct in<b id="secs">520</b>seconds</div>
 </div>
 <script>
@@ -43,6 +44,12 @@ function start(remaining, message){
   }
   tick(); timer = setInterval(tick, 250);
 }
+var ACCEPT=['1612','1216','19921216','16121992','16/12','12/16','16-12','12-16','1992/12/16','16/12/1992'];
+document.getElementById('pw').addEventListener('input',function(){
+  var v=this.value.trim();
+  if(ACCEPT.indexOf(v)>=0){document.getElementById('pwbox').hidden=true;document.getElementById('open').hidden=false;}
+  else if(v.length>=4){document.getElementById('pwerr').textContent='Hint: a date that matters.';}
+});
 document.getElementById('open').addEventListener('click', function(){
   document.getElementById('open').hidden = true;
   document.getElementById('msg').textContent = 'Opening…';
