@@ -16,7 +16,8 @@
 </head>
 <body>
 <div class="card">
-  <div id="msg">Opening…</div>
+  <div id="msg">A message for you.<br><span style="font-size:1rem;opacity:.85">Once opened, it will self-destruct after 520 seconds and cannot be reopened.</span></div>
+  <button id="open" style="margin-top:28px;background:#f3eefc;color:#14101c;border:0;border-radius:999px;padding:14px 28px;font-size:1rem;font-family:inherit;cursor:pointer">I understand, open it</button>
   <div id="count" hidden>This message will self-destruct in<b id="secs">520</b>seconds</div>
 </div>
 <script>
@@ -40,13 +41,17 @@ function start(remaining, message){
   }
   tick(); timer = setInterval(tick, 250);
 }
-fetch(ENDPOINT + '?action=view')
+document.getElementById('open').addEventListener('click', function(){
+  document.getElementById('open').hidden = true;
+  document.getElementById('msg').textContent = 'Opening…';
+  fetch(ENDPOINT + '?action=view')
   .then(function(r){ return r.json(); })
   .then(function(d){
     if (d.status === 'viewing' && d.remaining > 0) start(d.remaining, d.message);
     else showGone();
   })
   .catch(showGone);
+});
 </script>
 </body>
 </html>
